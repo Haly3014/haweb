@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violet Tigon - Tiệm Bánh Kem Lạnh Cao Cấp</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#" id="nav-home">Violet Tigon</a>
+            </div>
+            <nav class="nav-links">
+                <a href="#" id="nav-products">Sản phẩm</a>
+                <a href="#footer-contact">Liên hệ</a>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon" id="cart-toggle">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View: Product Detail -->
+    <main id="view-product" class="view-section active">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Left: Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="images/main_hero_cake.png" alt="Bánh kem lạnh Violet Tigon" id="main-product-img">
+                    </div>
+                </div>
+
+                <!-- Right: Info -->
+                <div class="product-info">
+                    <div class="badges">
+                        <span class="badge"><i class="fa-solid fa-snowflake"></i> Bánh kem lạnh 100%</span>
+                        <span class="badge badge-secondary"><i class="fa-solid fa-leaf"></i> Mát lạnh - Ít ngọt</span>
+                    </div>
+
+                    <h1 class="product-title" id="product-title">Bánh Kem Lạnh Tình Yêu Tím</h1>
+                    <div class="product-price" id="product-price">450.000đ</div>
+
+                    <div class="product-description">
+                        <p>Trải nghiệm hương vị độc đáo với bánh kem lạnh 100% từ Violet Tigon. Cốt bánh mềm mịn kết hợp cùng kem lạnh mát rượi, không tan chảy nhanh và ít ngọt, ăn không hề bị ngán. Lựa chọn hoàn hảo cho mọi bữa tiệc!</p>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="options-group">
+                        <h3>Kích thước:</h3>
+                        <div class="radio-tiles" id="size-options">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="options-group">
+                        <h3>Loại bánh:</h3>
+                        <div class="radio-tiles" id="type-options">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="options-group full-width">
+                        <h3>Nội dung ghi trên bánh (Tùy chọn):</h3>
+                        <input type="text" id="custom-text" class="custom-input" placeholder="Ví dụ: Chúc mừng sinh nhật (Tối đa 30 ký tự)" maxlength="30">
+                        <div class="char-count"><span id="char-current">0</span>/30</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" id="btn-add-cart"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ</button>
+                        <button class="btn btn-primary" id="btn-buy-now"><i class="fa-solid fa-bolt"></i> Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <section class="related-products">
+                <h2 class="section-title">Gợi ý ngọt ngào khác</h2>
+                <div class="grid-products" id="related-products-grid">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Side Cart Panel -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>Giỏ hàng của bạn</h2>
+            <button class="btn-close" id="btn-close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items">
+            <!-- Injected via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span class="total-price" id="cart-total-price">0đ</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="btn-checkout">Tiến hành thanh toán</button>
+        </div>
+    </div>
+
+    <!-- Main View: Checkout -->
+    <main id="view-checkout" class="view-section">
+        <div class="container checkout-container">
+            <div class="checkout-grid">
+                <!-- Left: Form -->
+                <div class="checkout-form-section">
+                    <h2>Thông tin giao hàng</h2>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label>Họ và tên *</label>
+                            <input type="text" required placeholder="Nhập họ tên của bạn">
+                        </div>
+                        <div class="form-group">
+                            <label>Số điện thoại *</label>
+                            <input type="tel" required placeholder="Nhập số điện thoại">
+                        </div>
+                        <div class="form-group">
+                            <label>Địa chỉ nhận hàng *</label>
+                            <input type="text" required placeholder="Số nhà, tên đường, phường/xã, quận/huyện...">
+                        </div>
+                        <div class="form-group">
+                            <label>Ghi chú (Tùy chọn)</label>
+                            <textarea rows="3" placeholder="Ghi chú thêm cho cửa hàng hoặc shipper"></textarea>
+                        </div>
+
+                        <h2>Phương thức thanh toán</h2>
+                        <div class="radio-tiles payment-method">
+                            <label class="radio-tile">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <div class="tile-content">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <span>Thanh toán khi nhận hàng (COD)</span>
+                                </div>
+                            </label>
+                            <label class="radio-tile">
+                                <input type="radio" name="payment" value="transfer">
+                                <div class="tile-content">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                    <span>Chuyển khoản (QR Code)</span>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="checkout-actions">
+                            <button type="button" class="btn btn-outline" id="btn-back-to-cart">Quay lại giỏ hàng</button>
+                            <button type="submit" class="btn btn-primary" id="btn-place-order">Xác nhận đặt hàng</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div class="order-summary-section">
+                    <h2>Đơn hàng của bạn</h2>
+                    <div class="summary-items" id="summary-items">
+                        <!-- Injected via JS -->
+                    </div>
+                    <div class="summary-total">
+                        <div class="summary-row">
+                            <span>Tạm tính</span>
+                            <span id="summary-subtotal">0đ</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Phí vận chuyển</span>
+                            <span>Miễn phí</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Tổng cộng</span>
+                            <span id="summary-total">0đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Main View: Order Success -->
+    <main id="view-success" class="view-section text-center">
+        <div class="container success-container">
+            <div class="success-icon">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <h2>Đặt hàng thành công!</h2>
+            <p>Cảm ơn bạn đã lựa chọn Violet Tigon. Chúng tôi sẽ sớm liên hệ để xác nhận đơn hàng.</p>
+            <button class="btn btn-primary mt-4" id="btn-continue-shopping">Tiếp tục mua sắm</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer-contact" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <h2 class="footer-logo">Violet Tigon</h2>
+                <p>Tiệm bánh kem lạnh cao cấp mang đến trải nghiệm ngọt ngào và khác biệt. Mát lạnh, ít ngọt, không ngán!</p>
+            </div>
+            <div class="footer-col">
+                <h3>Liên hệ</h3>
+                <ul>
+                    <li><i class="fa-solid fa-phone"></i> Hotline: 0123 456 789</li>
+                    <li><i class="fa-solid fa-envelope"></i> Email: hello@violettigon.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Đường Bánh Ngọt, Quận 1, TP.HCM</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Kết nối</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Violet Tigon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
